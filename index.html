@@ -219,7 +219,7 @@ const I18N = {
     li7: "À la fin du temps, l'épreuve se remet automatiquement.",
     li8: "Toute réponse donnée <strong>moins de 15 secondes</strong> après l'ouverture de la question est notée <strong>zéro</strong>.",
     s_fast: (n, l) => "Réponses données en moins de 15 secondes (notées zéro) : " + n + (l ? " (" + l + ")" : "") + ".",
-    sec_unit: "s",
+    fast_item: (id, s) => id + " en " + s + " s",
     parts_label: "Parties :",
     btn_start: "Commencer l'épreuve",
     btn_fiche: "Modifier la fiche",
@@ -305,7 +305,7 @@ const I18N = {
     li7: "عند انتهاء الوقت، يُسلَّم الامتحان تلقائيا.",
     li8: "كل إجابة تُقدَّم في <strong>أقل من 15 ثانية</strong> بعد فتح السؤال تُنقَّط <strong>بصفر</strong>.",
     s_fast: (n, l) => "الإجابات المقدمة في أقل من 15 ثانية (منقطة بصفر): " + n + (l ? " (" + l + ")" : "") + ".",
-    sec_unit: "ثا",
+    fast_item: (id, s) => id + " في " + s + " ثا",
     parts_label: "الأجزاء:",
     btn_start: "بدء الامتحان",
     btn_fiche: "تعديل البطاقة",
@@ -391,7 +391,7 @@ const I18N = {
     li7: "When time is up, the exam is submitted automatically.",
     li8: "Any answer given <strong>less than 15 seconds</strong> after opening the question is scored <strong>zero</strong>.",
     s_fast: (n, l) => "Answers given in less than 15 seconds (scored zero): " + n + (l ? " (" + l + ")" : "") + ".",
-    sec_unit: "s",
+    fast_item: (id, s) => id + " in " + s + " s",
     parts_label: "Parts:",
     btn_start: "Start the exam",
     btn_fiche: "Edit the form",
@@ -649,7 +649,7 @@ function markOpen(qid) {
 const FAST_LIMIT = 15;   /* secondes : en dessous, la réponse est notée zéro */
 function fastAnswers() {
   return QUESTIONS.filter(q => S.tans && S.tans[q.id] != null && S.tans[q.id] < FAST_LIMIT)
-    .map(q => q.id + " (" + S.tans[q.id] + " " + t("sec_unit") + ")");
+    .map(q => t("fast_item", q.id, S.tans[q.id]));
 }
 function fastLine() {
   const f = fastAnswers();
