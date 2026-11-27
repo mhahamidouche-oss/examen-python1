@@ -100,6 +100,7 @@ pre{background:#eee;padding:10px;overflow:auto;direction:ltr;text-align:left;fon
       <li data-i18n-html="li4">Les réponses sont sauvegardées automatiquement sur cet appareil.</li>
       <li data-i18n-html="li5">À la fin, enregistrez votre copie en PDF sur votre appareil (bouton « Enregistrer en PDF » de l'écran de fin) avant de fermer la page.</li>
       <li data-i18n-html="li6">Vous remettez l'épreuve depuis la dernière question. Une connexion internet est nécessaire pour l'envoi.</li>
+      <li data-i18n-html="li8">Toute réponse donnée moins de 15 secondes après l'ouverture de la question est notée zéro.</li>
       <li data-i18n-html="li7">À la fin du temps, l'épreuve se remet automatiquement.</li>
     </ul>
     <p><span data-i18n="parts_label">Parties :</span> <span id="parts"></span></p>
@@ -216,6 +217,9 @@ const I18N = {
     li5: "À la fin, enregistrez votre copie en PDF sur votre appareil (bouton « Enregistrer en PDF » de l'écran de fin) avant de fermer la page.",
     li6: "Vous remettez l'épreuve depuis la dernière question. Une connexion internet est nécessaire pour l'envoi.",
     li7: "À la fin du temps, l'épreuve se remet automatiquement.",
+    li8: "Toute réponse donnée <strong>moins de 15 secondes</strong> après l'ouverture de la question est notée <strong>zéro</strong>.",
+    s_fast: (n, l) => "Réponses données en moins de 15 secondes (notées zéro) : " + n + (l ? " (" + l + ")" : "") + ".",
+    sec_unit: "s",
     parts_label: "Parties :",
     btn_start: "Commencer l'épreuve",
     btn_fiche: "Modifier la fiche",
@@ -299,6 +303,9 @@ const I18N = {
     li5: "في النهاية، احفظ ورقتك بصيغة PDF على جهازك (زر « حفظ بصيغة PDF » في شاشة النهاية) قبل غلق الصفحة.",
     li6: "يُسلَّم الامتحان انطلاقا من السؤال الأخير. يلزم الاتصال بالإنترنت للإرسال.",
     li7: "عند انتهاء الوقت، يُسلَّم الامتحان تلقائيا.",
+    li8: "كل إجابة تُقدَّم في <strong>أقل من 15 ثانية</strong> بعد فتح السؤال تُنقَّط <strong>بصفر</strong>.",
+    s_fast: (n, l) => "الإجابات المقدمة في أقل من 15 ثانية (منقطة بصفر): " + n + (l ? " (" + l + ")" : "") + ".",
+    sec_unit: "ثا",
     parts_label: "الأجزاء:",
     btn_start: "بدء الامتحان",
     btn_fiche: "تعديل البطاقة",
@@ -382,6 +389,9 @@ const I18N = {
     li5: "At the end, save your paper as PDF on your device (« Save as PDF » button on the final screen) before closing the page.",
     li6: "You submit the exam from the last question. An internet connection is needed to send it.",
     li7: "When time is up, the exam is submitted automatically.",
+    li8: "Any answer given <strong>less than 15 seconds</strong> after opening the question is scored <strong>zero</strong>.",
+    s_fast: (n, l) => "Answers given in less than 15 seconds (scored zero): " + n + (l ? " (" + l + ")" : "") + ".",
+    sec_unit: "s",
     parts_label: "Parts:",
     btn_start: "Start the exam",
     btn_fiche: "Edit the form",
@@ -635,6 +645,15 @@ if (!S.qopen) S.qopen = {};   /* première ouverture de chaque question (horodat
 if (!S.tans) S.tans = {};     /* secondes entre la première ouverture et la première réponse */
 function markOpen(qid) {
   if (!S.qopen[qid]) { S.qopen[qid] = Date.now(); save(); }
+}
+const FAST_LIMIT = 15;   /* secondes : en dessous, la réponse est notée zéro */
+function fastAnswers() {
+  return QUESTIONS.filter(q => S.tans && S.tans[q.id] != null && S.tans[q.id] < FAST_LIMIT)
+    .map(q => q.id + " (" + S.tans[q.id] + " " + t("sec_unit") + ")");
+}
+function fastLine() {
+  const f = fastAnswers();
+  return t("s_fast", f.length, f.join(", "));
 }
 function markAnswer(qid) {
   if (S.tans[qid] == null && S.qopen[qid]) {
@@ -1077,6 +1096,7 @@ function studentLines() {
     t("cons_teacher"),
     t("s_student", S.student.nom, S.student.prenom, S.student.groupe),
     t("s_note", noteText(), fmt(g.qcmTotal), g.autoCount),
+    fastLine(),
     t("s_manual", g.manualIds.length, fmt(g.manualPts)),
     t("s_files", g.files, g.manualIds.length),
     unansweredText(),
@@ -1089,6 +1109,7 @@ function scoreLines() {
   return [
     t("cons_teacher"),
     t("p_note", noteText(), fmt(g.qcmTotal)),
+    fastLine(),
     t("p_auto", g.autoCount, fmt(g.qcmTotal)),
     t("p_manual", g.manualIds.length, g.manualIds.join(", ")),
     t("p_rest", fmt(g.manualPts)),
