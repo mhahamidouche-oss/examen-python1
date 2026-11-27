@@ -185,7 +185,7 @@ const ALLOWED_EXT = [".jpg", ".jpeg", ".png", ".pdf"];
 const QP = 0.2;   /* 0,2 point par QCM : 80 QCM = 16 points (notation automatique) */
 const BP = 1;   /* 1 point par question B ou C (4 questions, notées par le professeur) */
 const r2 = x => Math.round(x * 100) / 100;
-const fmt = x => String(r2(x)).replace(".", ",");
+const fmt = x => { const s = String(r2(x)); return (typeof L === "function" && L() === "en") ? s : s.replace(".", ","); };
 const QCM_ASK = {
   fr: "Cochez la bonne réponse.",
   ar: "ضع علامة على الإجابة الصحيحة.",
