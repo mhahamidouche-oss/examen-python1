@@ -32,6 +32,10 @@ pre{background:#eee;padding:10px;overflow:auto;direction:ltr;text-align:left;fon
 .choice{display:block;border:1px solid #bbb;border-radius:4px;padding:8px 10px;margin:6px 0;font-weight:400;cursor:pointer}
 .choice input{width:auto;margin-inline-end:8px}
 .hidden{display:none!important}
+.langpick{background:#eef3ff;border:1px solid #9bb0e0;border-radius:6px;padding:10px;margin-bottom:12px}
+.langpick label{margin-top:0}
+[dir=rtl] .choice input{margin-inline-end:8px}
+[dir=rtl] body{font-size:17px}
 #img-prev{max-width:100%;border:1px solid #999;margin-top:8px;display:block}
 .up-btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .up-btns button{flex:1 1 180px;padding:12px;font-size:16px}
@@ -55,7 +59,9 @@ pre{background:#eee;padding:10px;overflow:auto;direction:ltr;text-align:left;fon
 <body>
 
 <header>
-  <strong>Programmation Python 1</strong> <span class="small">Pr HAMIDOUCHE M'hamed</span>
+  <strong data-i18n="h_title">Programmation Python 1</strong> <span class="small" data-i18n="h_teacher">Pr HAMIDOUCHE M'hamed</span>
+  <span class="langs"><label for="qlang" style="margin:0" class="small">Langue · اللغة · Language</label>
+    <select id="qlang"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select></span>
   <span id="timer" class="hidden">--:--</span>
 </header>
 
@@ -64,54 +70,51 @@ pre{background:#eee;padding:10px;overflow:auto;direction:ltr;text-align:left;fon
 <!-- 1. FICHE -->
 <section id="s-id" class="hidden">
   <div class="card">
-    <h2>Fiche d'identité</h2>
-    <p>Remplissez tous les champs. Le nom et le prénom servent à identifier votre copie.</p>
-    <label for="f-nom">Nom (en lettres latines)</label>
+    <div class="langpick">
+      <label for="flang">Choisissez votre langue · اختر لغتك · Choose your language</label>
+      <select id="flang"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select>
+    </div>
+    <h2 data-i18n="fiche_title">Fiche d'identité</h2>
+    <p data-i18n="fiche_intro">Remplissez tous les champs. Le nom et le prénom servent à identifier votre copie.</p>
+    <label for="f-nom" data-i18n="lbl_nom">Nom (en lettres latines)</label>
     <input id="f-nom" autocomplete="off">
-    <label for="f-prenom">Prénom (en lettres latines)</label>
+    <label for="f-prenom" data-i18n="lbl_prenom">Prénom (en lettres latines)</label>
     <input id="f-prenom" autocomplete="off">
-    <label for="f-groupe">Groupe (un seul chiffre, ex. 3)</label>
+    <label for="f-groupe" data-i18n="lbl_groupe">Groupe (un seul chiffre, ex. 3)</label>
     <input id="f-groupe" autocomplete="off" maxlength="1" inputmode="numeric" pattern="[0-9]">
     <p class="err" id="id-err"></p>
-    <button id="btn-id">Continuer</button>
+    <button id="btn-id" data-i18n="btn_continue">Continuer</button>
   </div>
 </section>
 
 <!-- 2. CONSIGNES -->
 <section id="s-cons" class="hidden">
   <div class="card">
-    <h2>Consignes</h2>
-    <p>Enseignant : Pr HAMIDOUCHE M'hamed.</p>
-    <p>Durée : <strong id="dur"></strong>. L'épreuve comporte 84 questions notées sur 20 points : 80 QCM notés automatiquement sur 16 points, et 4 questions B et C notées par le professeur sur 4 points (1 point chacune). Les règles autorisées et interdites figurent sur la feuille distribuée par le surveillant.</p>
+    <h2 data-i18n="cons_title">Consignes</h2>
+    <p data-i18n="cons_teacher">Enseignant : Pr HAMIDOUCHE M'hamed.</p>
+    <p data-i18n-html="cons_p1">Durée : <strong id="dur"></strong>. L'épreuve comporte 84 questions notées sur 20 points : 80 QCM notés automatiquement sur 16 points, et 4 questions B et C notées par le professeur sur 4 points (1 point chacune). Les règles autorisées et interdites figurent sur la feuille distribuée par le surveillant.</p>
     <ul>
-      <li>Questions A et D : cochez la bonne réponse (une seule case par question).</li>
-      <li>Questions B et C : répondez sur la feuille distribuée, puis joignez votre réponse avec l'un des deux boutons : « Prendre une photo » (appareil photo du téléphone) ou « Choisir un fichier » (capture d'écran, image ou PDF déjà enregistré).</li>
-      <li>Formats acceptés pour la pièce jointe : <strong>JPG, JPEG, PNG ou PDF</strong>, 5 Mo maximum. Les autres formats ne sont pas acceptés.</li>
-      <li>Les réponses sont sauvegardées automatiquement sur cet appareil.</li>
-      <li>À la fin, enregistrez votre copie en PDF sur votre appareil (bouton « Enregistrer en PDF » de l'écran de fin) avant de fermer la page.</li>
-      <li>Vous remettez l'épreuve depuis la dernière question. Une connexion internet est nécessaire pour l'envoi.</li>
-      <li>À la fin du temps, l'épreuve se remet automatiquement.</li>
+      <li data-i18n-html="li1">Questions A et D : cochez la bonne réponse (une seule case par question).</li>
+      <li data-i18n-html="li2">Questions B et C : répondez sur la feuille distribuée, puis joignez votre réponse avec l'un des deux boutons : « Prendre une photo » (appareil photo du téléphone) ou « Choisir un fichier » (capture d'écran, image ou PDF déjà enregistré).</li>
+      <li data-i18n-html="li3">Formats acceptés pour la pièce jointe : <strong>JPG, JPEG, PNG ou PDF</strong>, 5 Mo maximum. Les autres formats ne sont pas acceptés.</li>
+      <li data-i18n-html="li4">Les réponses sont sauvegardées automatiquement sur cet appareil.</li>
+      <li data-i18n-html="li5">À la fin, enregistrez votre copie en PDF sur votre appareil (bouton « Enregistrer en PDF » de l'écran de fin) avant de fermer la page.</li>
+      <li data-i18n-html="li6">Vous remettez l'épreuve depuis la dernière question. Une connexion internet est nécessaire pour l'envoi.</li>
+      <li data-i18n-html="li7">À la fin du temps, l'épreuve se remet automatiquement.</li>
     </ul>
-    <p>Parties : <span id="parts"></span></p>
-    <button id="btn-start">Commencer l'épreuve</button>
-    <button class="sec" id="btn-back">Modifier la fiche</button>
+    <p><span data-i18n="parts_label">Parties :</span> <span id="parts"></span></p>
+    <button id="btn-start" data-i18n="btn_start">Commencer l'épreuve</button>
+    <button class="sec" id="btn-back" data-i18n="btn_fiche">Modifier la fiche</button>
   </div>
 </section>
 
 <!-- 3. EPREUVE -->
 <section id="s-exam" class="hidden">
   <div class="row" style="margin-bottom:8px">
-    <div class="langs">
-      <label for="qlang" style="margin:0">Langue de l'énoncé :</label>
-      <select id="qlang">
-        <option value="fr">Français</option>
-        <option value="ar">العربية</option>
-        <option value="en">English</option>
-      </select>
-    </div>
-    <button class="sec" id="btn-fiche">Modifier la fiche</button>
+    <div></div>
+    <button class="sec" id="btn-fiche" data-i18n="btn_fiche">Modifier la fiche</button>
   </div>
-  <div class="note hidden" id="notice"><span id="notice-text"></span><button class="sec" id="notice-close">OK</button></div>
+  <div class="note hidden" id="notice"><span id="notice-text"></span><button class="sec" id="notice-close" data-i18n="ok">OK</button></div>
   <div class="nav" id="nav"></div>
   <div class="card">
     <h3 id="q-title"></h3>
@@ -120,38 +123,38 @@ pre{background:#eee;padding:10px;overflow:auto;direction:ltr;text-align:left;fon
     <pre id="q-code" class="hidden"></pre>
     <div id="qcm" class="hidden"></div>
     <div id="img-wrap" class="hidden">
-      <label>Votre réponse : deux possibilités</label>
-      <p class="small">1) Photographiez votre feuille avec l'appareil photo, ou 2) joignez une capture d'écran, une image ou un PDF. Formats acceptés : <strong>JPG, JPEG, PNG ou PDF</strong>.</p>
+      <label data-i18n="img_label">Votre réponse : deux possibilités</label>
+      <p class="small" data-i18n-html="img_help">1) Photographiez votre feuille avec l'appareil photo, ou 2) joignez une capture d'écran, une image ou un PDF. Formats acceptés : <strong>JPG, JPEG, PNG ou PDF</strong>.</p>
       <div class="up-btns">
-        <button type="button" id="btn-cam">📷 Prendre une photo</button>
-        <button type="button" class="sec" id="btn-file">📎 Choisir un fichier</button>
+        <button type="button" id="btn-cam" data-i18n="btn_cam">📷 Prendre une photo</button>
+        <button type="button" class="sec" id="btn-file" data-i18n="btn_file">📎 Choisir un fichier</button>
       </div>
       <input id="cam" type="file" accept="image/*" capture="environment" class="hidden">
       <input id="img" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" class="hidden">
-      <p id="img-busy" class="small hidden">Traitement de l'image en cours…</p>
+      <p id="img-busy" class="small hidden" data-i18n="img_busy">Traitement de l'image en cours…</p>
       <img id="img-prev" class="hidden" alt="Réponse jointe">
       <p id="pdf-note" class="hidden"></p>
-      <button class="sec hidden" id="btn-rmimg">Retirer le fichier</button>
+      <button class="sec hidden" id="btn-rmimg" data-i18n="btn_rmimg">Retirer le fichier</button>
     </div>
   </div>
   <div class="row">
     <div>
-      <button class="sec" id="btn-prev">Précédent</button>
-      <button class="sec" id="btn-next">Suivant</button>
+      <button class="sec" id="btn-prev" data-i18n="btn_prev">Précédent</button>
+      <button class="sec" id="btn-next" data-i18n="btn_next">Suivant</button>
     </div>
-    <button id="btn-submit" class="hidden">Remettre l'épreuve</button>
+    <button id="btn-submit" class="hidden" data-i18n="btn_submit">Remettre l'épreuve</button>
   </div>
 </section>
 
 <!-- 4. FIN -->
 <section id="s-done" class="hidden">
   <div class="card">
-    <h2>Épreuve remise</h2>
+    <h2 data-i18n="done_title">Épreuve remise</h2>
     <div id="score" class="note"></div>
     <p id="send-status" class="err"></p>
-    <button class="sec hidden" id="btn-resend">Renvoyer mes réponses</button>
-    <p>Enregistrez votre copie en PDF sur votre appareil (bouton ci-dessous). Une copie est aussi envoyée au professeur.</p>
-    <button id="btn-pdf">Enregistrer en PDF</button>
+    <button class="sec hidden" id="btn-resend" data-i18n="btn_resend">Renvoyer mes réponses</button>
+    <p data-i18n="done_pdf_text">Enregistrez votre copie en PDF sur votre appareil (bouton ci-dessous). Une copie est aussi envoyée au professeur.</p>
+    <button id="btn-pdf" data-i18n="btn_pdf">Enregistrer en PDF</button>
   </div>
 </section>
 
@@ -159,11 +162,11 @@ pre{background:#eee;padding:10px;overflow:auto;direction:ltr;text-align:left;fon
 
 <div id="modal" class="hidden">
   <div class="box">
-    <h2>Remise de l'épreuve</h2>
+    <h2 data-i18n="modal_title">Remise de l'épreuve</h2>
     <div id="modal-body"></div>
     <div class="row">
-      <button class="sec" id="m-no">Non, revenir compléter</button>
-      <button id="m-yes">Oui, je confirme l'envoi</button>
+      <button class="sec" id="m-no" data-i18n="m_no">Non, revenir compléter</button>
+      <button id="m-yes" data-i18n="m_yes">Oui, je confirme l'envoi</button>
     </div>
   </div>
 </div>
@@ -189,6 +192,265 @@ const QCM_ASK = {
   en: "Tick the correct answer."
 };
 
+/* ==================== LANGUES (interface complète) ==================== */
+const I18N = {
+  fr: {
+    exam_title: "Examen - Programmation Python 1",
+    h_title: "Programmation Python 1",
+    h_teacher: "Pr HAMIDOUCHE M'hamed",
+    fiche_title: "Fiche d'identité",
+    fiche_intro: "Remplissez tous les champs. Le nom et le prénom servent à identifier votre copie.",
+    lbl_nom: "Nom (en lettres latines)",
+    lbl_prenom: "Prénom (en lettres latines)",
+    lbl_groupe: "Groupe (un seul chiffre, ex. 3)",
+    btn_continue: "Continuer",
+    err_fields: "Tous les champs sont obligatoires.",
+    err_groupe: "Le groupe doit être un seul chiffre (ex. 3).",
+    cons_title: "Consignes",
+    cons_teacher: "Enseignant : Pr HAMIDOUCHE M'hamed.",
+    cons_p1: "Durée : <strong id=\"dur\"></strong>. L'épreuve comporte 84 questions notées sur 20 points : 80 QCM notés automatiquement sur 16 points, et 4 questions B et C notées par le professeur sur 4 points (1 point chacune). Les règles autorisées et interdites figurent sur la feuille distribuée par le surveillant.",
+    li1: "Questions A et D : cochez la bonne réponse (une seule case par question).",
+    li2: "Questions B et C : répondez sur la feuille distribuée, puis joignez votre réponse avec l'un des deux boutons : « Prendre une photo » (appareil photo du téléphone) ou « Choisir un fichier » (capture d'écran, image ou PDF déjà enregistré).",
+    li3: "Formats acceptés pour la pièce jointe : <strong>JPG, JPEG, PNG ou PDF</strong> (PDF : 5 Mo maximum). Les photos sont réduites automatiquement.",
+    li4: "Les réponses sont sauvegardées automatiquement sur cet appareil.",
+    li5: "À la fin, enregistrez votre copie en PDF sur votre appareil (bouton « Enregistrer en PDF » de l'écran de fin) avant de fermer la page.",
+    li6: "Vous remettez l'épreuve depuis la dernière question. Une connexion internet est nécessaire pour l'envoi.",
+    li7: "À la fin du temps, l'épreuve se remet automatiquement.",
+    parts_label: "Parties :",
+    btn_start: "Commencer l'épreuve",
+    btn_fiche: "Modifier la fiche",
+    ok: "OK",
+    img_label: "Votre réponse : deux possibilités",
+    img_help: "1) Photographiez votre feuille avec l'appareil photo, ou 2) joignez une capture d'écran, une image ou un PDF. Formats acceptés : <strong>JPG, JPEG, PNG ou PDF</strong>.",
+    btn_cam: "📷 Prendre une photo",
+    btn_file: "📎 Choisir un fichier",
+    img_busy: "Traitement de l'image en cours…",
+    btn_rmimg: "Retirer le fichier",
+    btn_prev: "Précédent",
+    btn_next: "Suivant",
+    btn_submit: "Remettre l'épreuve",
+    done_title: "Épreuve remise",
+    btn_resend: "Renvoyer mes réponses",
+    done_pdf_text: "Enregistrez votre copie en PDF sur votre appareil (bouton ci-dessous). Une copie est aussi envoyée au professeur.",
+    btn_pdf: "Enregistrer en PDF",
+    modal_title: "Remise de l'épreuve",
+    m_no: "Non, revenir compléter",
+    m_yes: "Oui, je confirme l'envoi",
+    minutes: n => n + " minutes",
+    total: "Total",
+    questions_word: "questions",
+    pts: n => fmt(n) + " pt" + (n > 1 ? "s" : ""),
+    timer: (a, b) => "Temps écoulé : " + a + " / " + b,
+    notice_all_done: "Toutes les questions sont traitées. Vérifiez puis remettez l'épreuve.",
+    notice_jump: (f, to) => "Vous êtes passé de " + f + " à " + to + " : c'est un saut de question. Les questions non traitées seront signalées à la remise.",
+    pdf_joint: n => "Fichier PDF joint : " + n,
+    alert_format: "Format refusé. Formats acceptés : JPG, JPEG, PNG ou PDF uniquement.",
+    alert_photo: "La photo n'a pas pu être lue. Réessayez, ou utilisez « Choisir un fichier ».",
+    alert_pdf_big: "Fichier PDF trop volumineux : 5 Mo maximum.",
+    alert_img_big: "Image trop volumineuse.",
+    alert_img_bad: "Image illisible. Formats acceptés : JPG, JPEG, PNG ou PDF.",
+    modal_unanswered: l => "Information : vous n'avez pas répondu aux questions suivantes : " + l + ". Si vous confirmez maintenant, ces questions seront remises sans réponse.",
+    all_answered: "Toutes les questions ont une réponse.",
+    modal_jumps: (n, l) => "Sauts de question effectués : " + n + (l ? " (" + l + ")" : "") + ".",
+    modal_confirm: "Question de validation : confirmez-vous l'envoi de vos réponses dans l'état actuel ? Après l'envoi, vous ne pourrez plus les modifier.",
+    notice_complete: l => "Complétez les questions non traitées : " + l + ". Vous ne pouvez aller qu'à ces questions jusqu'à ce qu'elles soient toutes traitées.",
+    unanswered: l => "Questions non traitées : " + l + ".",
+    s_student: (n, p, g) => "Étudiant : " + n + " " + p + ", groupe " + g + ".",
+    s_note: (x, tot, c) => "Note QCM : " + x + " / " + tot + " points (" + c + " questions corrigées automatiquement).",
+    s_manual: (n, p) => "Questions B et C : " + n + " questions, " + p + " points, notées par le professeur.",
+    s_files: (f, n) => "Fichiers joints : " + f + " sur " + n + ".",
+    s_time: (a, b) => "Temps écoulé : " + a + " sur " + b + ".",
+    computing: "en cours de calcul",
+    p_note: (x, tot) => "Note obtenue : " + x + " / " + tot + " points (questions QCM corrigées automatiquement).",
+    p_auto: (c, tot) => "Questions notées automatiquement : " + c + " (" + tot + " pts).",
+    p_manual: (n, l) => "Questions à noter par le professeur : " + n + " (" + l + ").",
+    p_rest: x => "Note restante à attribuer par le professeur : " + x + " pts.",
+    p_files: (f, n) => "Fichiers joints : " + f + " sur " + n + " questions B et C.",
+    p_total: x => "Note totale possible : " + x + " points sur 20.",
+    alert_timeup: "Le temps est écoulé. Votre épreuve a été remise automatiquement.",
+    st_noserver: "Serveur de remise non configuré : prévenez le surveillant. Votre copie reste enregistrée sur cet appareil.",
+    st_sending: "Envoi des réponses et des fichiers en cours…",
+    st_sent: "Réponses et fichiers envoyés au professeur.",
+    st_fail: "Envoi impossible : vérifiez la connexion internet, puis cliquez sur « Renvoyer mes réponses ».",
+    pr_ident: (n, p, g) => "Nom : " + n + "    Prénom : " + p + "    Groupe : " + g,
+    pr_nochoice: "(aucune réponse cochée)",
+    pr_file: n => "Fichier joint : " + n + " (envoyé au professeur)",
+    pr_nofile: "(aucun fichier joint)"
+  },
+  ar: {
+    exam_title: "امتحان البرمجة بلغة Python 1",
+    h_title: "البرمجة بلغة Python 1",
+    h_teacher: "أ.د. أمحمد حميدوش",
+    fiche_title: "بطاقة الهوية",
+    fiche_intro: "املأ جميع الخانات. يُستعمل اللقب والاسم لتحديد ورقتك.",
+    lbl_nom: "اللقب (بالحروف اللاتينية)",
+    lbl_prenom: "الاسم (بالحروف اللاتينية)",
+    lbl_groupe: "الفوج (رقم واحد، مثلا 3)",
+    btn_continue: "متابعة",
+    err_fields: "جميع الخانات إجبارية.",
+    err_groupe: "يجب أن يكون الفوج رقما واحدا (مثلا 3).",
+    cons_title: "التعليمات",
+    cons_teacher: "الأستاذ: أ.د. أمحمد حميدوش.",
+    cons_p1: "المدة: <strong id=\"dur\"></strong>. يتضمن الامتحان 84 سؤالا منقطة على 20 نقطة: 80 سؤالا متعدد الاختيارات تُصحَّح آليا على 16 نقطة، و4 أسئلة من الجزأين B وC يصححها الأستاذ على 4 نقاط (نقطة لكل سؤال). القواعد المسموح بها والممنوعة مذكورة في الورقة التي يوزعها المراقب.",
+    li1: "الأسئلة A وD: ضع علامة على الإجابة الصحيحة (خانة واحدة لكل سؤال).",
+    li2: "الأسئلة B وC: أجب على الورقة الموزعة، ثم أرفق إجابتك بأحد الزرين: « التقاط صورة » (كاميرا الهاتف) أو « اختيار ملف » (لقطة شاشة أو صورة أو ملف PDF محفوظ مسبقا).",
+    li3: "الصيغ المقبولة للمرفق: <strong>JPG أو JPEG أو PNG أو PDF</strong> (ملف PDF: 5 ميغابايت كحد أقصى). تُصغَّر الصور تلقائيا.",
+    li4: "تُحفظ الإجابات تلقائيا على هذا الجهاز.",
+    li5: "في النهاية، احفظ ورقتك بصيغة PDF على جهازك (زر « حفظ بصيغة PDF » في شاشة النهاية) قبل غلق الصفحة.",
+    li6: "يُسلَّم الامتحان انطلاقا من السؤال الأخير. يلزم الاتصال بالإنترنت للإرسال.",
+    li7: "عند انتهاء الوقت، يُسلَّم الامتحان تلقائيا.",
+    parts_label: "الأجزاء:",
+    btn_start: "بدء الامتحان",
+    btn_fiche: "تعديل البطاقة",
+    ok: "حسنا",
+    img_label: "إجابتك: طريقتان",
+    img_help: "1) صوّر ورقتك بالكاميرا، أو 2) أرفق لقطة شاشة أو صورة أو ملف PDF. الصيغ المقبولة: <strong>JPG أو JPEG أو PNG أو PDF</strong>.",
+    btn_cam: "📷 التقاط صورة",
+    btn_file: "📎 اختيار ملف",
+    img_busy: "جارٍ معالجة الصورة…",
+    btn_rmimg: "حذف الملف",
+    btn_prev: "السابق",
+    btn_next: "التالي",
+    btn_submit: "تسليم الامتحان",
+    done_title: "تم تسليم الامتحان",
+    btn_resend: "إعادة إرسال إجاباتي",
+    done_pdf_text: "احفظ ورقتك بصيغة PDF على جهازك (الزر أدناه). تُرسَل نسخة أيضا إلى الأستاذ.",
+    btn_pdf: "حفظ بصيغة PDF",
+    modal_title: "تسليم الامتحان",
+    m_no: "لا، أعود للإكمال",
+    m_yes: "نعم، أؤكد الإرسال",
+    minutes: n => n + " دقيقة",
+    total: "المجموع",
+    questions_word: "سؤالا",
+    pts: n => fmt(n) + " نقطة",
+    timer: (a, b) => "الوقت المنقضي: " + a + " / " + b,
+    notice_all_done: "تمت الإجابة عن جميع الأسئلة. راجع ثم سلّم الامتحان.",
+    notice_jump: (f, to) => "انتقلت من " + f + " إلى " + to + ": هذا قفز بين الأسئلة. ستُذكر الأسئلة غير المُجاب عنها عند التسليم.",
+    pdf_joint: n => "ملف PDF مرفق: " + n,
+    alert_format: "صيغة مرفوضة. الصيغ المقبولة: JPG أو JPEG أو PNG أو PDF فقط.",
+    alert_photo: "تعذّرت قراءة الصورة. أعد المحاولة، أو استعمل « اختيار ملف ».",
+    alert_pdf_big: "ملف PDF كبير جدا: 5 ميغابايت كحد أقصى.",
+    alert_img_big: "الصورة كبيرة جدا.",
+    alert_img_bad: "صورة غير مقروءة. الصيغ المقبولة: JPG أو JPEG أو PNG أو PDF.",
+    modal_unanswered: l => "تنبيه: لم تُجب عن الأسئلة التالية: " + l + ". إذا أكدت الآن، ستُسلَّم هذه الأسئلة دون إجابة.",
+    all_answered: "جميع الأسئلة لها إجابة.",
+    modal_jumps: (n, l) => "عدد القفزات بين الأسئلة: " + n + (l ? " (" + l + ")" : "") + ".",
+    modal_confirm: "سؤال التأكيد: هل تؤكد إرسال إجاباتك في حالتها الحالية؟ بعد الإرسال، لا يمكنك تعديلها.",
+    notice_complete: l => "أكمل الأسئلة غير المُجاب عنها: " + l + ". لا يمكنك الانتقال إلا إلى هذه الأسئلة حتى تجيب عنها كلها.",
+    unanswered: l => "الأسئلة غير المُجاب عنها: " + l + ".",
+    s_student: (n, p, g) => "الطالب: " + n + " " + p + "، الفوج " + g + ".",
+    s_note: (x, tot, c) => "علامة الأسئلة متعددة الاختيارات: " + x + " / " + tot + " نقطة (" + c + " سؤالا مصححا آليا).",
+    s_manual: (n, p) => "أسئلة B وC: " + n + " أسئلة، " + p + " نقاط، يصححها الأستاذ.",
+    s_files: (f, n) => "الملفات المرفقة: " + f + " من " + n + ".",
+    s_time: (a, b) => "الوقت المنقضي: " + a + " من " + b + ".",
+    computing: "قيد الحساب",
+    p_note: (x, tot) => "العلامة المتحصل عليها: " + x + " / " + tot + " نقطة (أسئلة متعددة الاختيارات مصححة آليا).",
+    p_auto: (c, tot) => "الأسئلة المصححة آليا: " + c + " (" + tot + " نقطة).",
+    p_manual: (n, l) => "الأسئلة التي يصححها الأستاذ: " + n + " (" + l + ").",
+    p_rest: x => "العلامة المتبقية التي يمنحها الأستاذ: " + x + " نقاط.",
+    p_files: (f, n) => "الملفات المرفقة: " + f + " من " + n + " أسئلة B وC.",
+    p_total: x => "العلامة الكلية الممكنة: " + x + " نقطة من 20.",
+    alert_timeup: "انتهى الوقت. سُلِّم امتحانك تلقائيا.",
+    st_noserver: "خادم التسليم غير مضبوط: أخبر المراقب. تبقى ورقتك محفوظة على هذا الجهاز.",
+    st_sending: "جارٍ إرسال الإجابات والملفات…",
+    st_sent: "أُرسلت الإجابات والملفات إلى الأستاذ.",
+    st_fail: "تعذّر الإرسال: تحقق من الاتصال بالإنترنت، ثم اضغط على « إعادة إرسال إجاباتي ».",
+    pr_ident: (n, p, g) => "اللقب: " + n + "    الاسم: " + p + "    الفوج: " + g,
+    pr_nochoice: "(لا توجد إجابة محددة)",
+    pr_file: n => "ملف مرفق: " + n + " (أُرسل إلى الأستاذ)",
+    pr_nofile: "(لا يوجد ملف مرفق)"
+  },
+  en: {
+    exam_title: "Exam: Python Programming 1",
+    h_title: "Python Programming 1",
+    h_teacher: "Prof. HAMIDOUCHE M'hamed",
+    fiche_title: "Identity form",
+    fiche_intro: "Fill in all fields. Your surname and first name identify your paper.",
+    lbl_nom: "Surname (in Latin letters)",
+    lbl_prenom: "First name (in Latin letters)",
+    lbl_groupe: "Group (a single digit, e.g. 3)",
+    btn_continue: "Continue",
+    err_fields: "All fields are required.",
+    err_groupe: "The group must be a single digit (e.g. 3).",
+    cons_title: "Instructions",
+    cons_teacher: "Teacher: Prof. HAMIDOUCHE M'hamed.",
+    cons_p1: "Duration: <strong id=\"dur\"></strong>. The exam has 84 questions marked out of 20 points: 80 multiple choice questions marked automatically out of 16 points, and 4 questions in parts B and C marked by the teacher out of 4 points (1 point each). Allowed and forbidden rules are on the sheet handed out by the invigilator.",
+    li1: "Questions A and D: tick the correct answer (one box per question).",
+    li2: "Questions B and C: answer on the sheet handed out, then attach your answer with one of the two buttons: « Take a photo » (phone camera) or « Choose a file » (screenshot, image or PDF already saved).",
+    li3: "Accepted formats for attachments: <strong>JPG, JPEG, PNG or PDF</strong> (PDF: 5 MB maximum). Photos are reduced automatically.",
+    li4: "Answers are saved automatically on this device.",
+    li5: "At the end, save your paper as PDF on your device (« Save as PDF » button on the final screen) before closing the page.",
+    li6: "You submit the exam from the last question. An internet connection is needed to send it.",
+    li7: "When time is up, the exam is submitted automatically.",
+    parts_label: "Parts:",
+    btn_start: "Start the exam",
+    btn_fiche: "Edit the form",
+    ok: "OK",
+    img_label: "Your answer: two options",
+    img_help: "1) Photograph your sheet with the camera, or 2) attach a screenshot, an image or a PDF. Accepted formats: <strong>JPG, JPEG, PNG or PDF</strong>.",
+    btn_cam: "📷 Take a photo",
+    btn_file: "📎 Choose a file",
+    img_busy: "Processing the image…",
+    btn_rmimg: "Remove the file",
+    btn_prev: "Previous",
+    btn_next: "Next",
+    btn_submit: "Submit the exam",
+    done_title: "Exam submitted",
+    btn_resend: "Resend my answers",
+    done_pdf_text: "Save your paper as PDF on your device (button below). A copy is also sent to the teacher.",
+    btn_pdf: "Save as PDF",
+    modal_title: "Submitting the exam",
+    m_no: "No, go back and complete",
+    m_yes: "Yes, I confirm sending",
+    minutes: n => n + " minutes",
+    total: "Total",
+    questions_word: "questions",
+    pts: n => fmt(n) + (n > 1 ? " points" : " point"),
+    timer: (a, b) => "Elapsed time: " + a + " / " + b,
+    notice_all_done: "All questions are answered. Check, then submit the exam.",
+    notice_jump: (f, to) => "You moved from " + f + " to " + to + ": this is a question jump. Unanswered questions will be reported at submission.",
+    pdf_joint: n => "PDF file attached: " + n,
+    alert_format: "Format refused. Accepted formats: JPG, JPEG, PNG or PDF only.",
+    alert_photo: "The photo could not be read. Try again, or use « Choose a file ».",
+    alert_pdf_big: "PDF file too large: 5 MB maximum.",
+    alert_img_big: "Image too large.",
+    alert_img_bad: "Unreadable image. Accepted formats: JPG, JPEG, PNG or PDF.",
+    modal_unanswered: l => "Notice: you have not answered the following questions: " + l + ". If you confirm now, these questions will be submitted without an answer.",
+    all_answered: "All questions have an answer.",
+    modal_jumps: (n, l) => "Question jumps made: " + n + (l ? " (" + l + ")" : "") + ".",
+    modal_confirm: "Confirmation: do you confirm sending your answers as they are now? After sending, you can no longer change them.",
+    notice_complete: l => "Complete the unanswered questions: " + l + ". You can only go to these questions until they are all answered.",
+    unanswered: l => "Unanswered questions: " + l + ".",
+    s_student: (n, p, g) => "Student: " + n + " " + p + ", group " + g + ".",
+    s_note: (x, tot, c) => "MCQ mark: " + x + " / " + tot + " points (" + c + " questions marked automatically).",
+    s_manual: (n, p) => "Questions B and C: " + n + " questions, " + p + " points, marked by the teacher.",
+    s_files: (f, n) => "Attached files: " + f + " of " + n + ".",
+    s_time: (a, b) => "Elapsed time: " + a + " of " + b + ".",
+    computing: "being calculated",
+    p_note: (x, tot) => "Mark obtained: " + x + " / " + tot + " points (MCQ marked automatically).",
+    p_auto: (c, tot) => "Automatically marked questions: " + c + " (" + tot + " points).",
+    p_manual: (n, l) => "Questions to be marked by the teacher: " + n + " (" + l + ").",
+    p_rest: x => "Remaining mark to be given by the teacher: " + x + " points.",
+    p_files: (f, n) => "Attached files: " + f + " of " + n + " questions B and C.",
+    p_total: x => "Total possible mark: " + x + " points out of 20.",
+    alert_timeup: "Time is up. Your exam has been submitted automatically.",
+    st_noserver: "Submission server not configured: tell the invigilator. Your paper stays saved on this device.",
+    st_sending: "Sending answers and files…",
+    st_sent: "Answers and files sent to the teacher.",
+    st_fail: "Sending failed: check the internet connection, then click « Resend my answers ».",
+    pr_ident: (n, p, g) => "Surname: " + n + "    First name: " + p + "    Group: " + g,
+    pr_nochoice: "(no answer ticked)",
+    pr_file: n => "File attached: " + n + " (sent to the teacher)",
+    pr_nofile: "(no file attached)"
+  }
+};
+function L() { return (typeof S !== "undefined" && S && I18N[S.qlang]) ? S.qlang : "fr"; }
+function t(k, ...args) {
+  const v = (I18N[L()][k] !== undefined) ? I18N[L()][k] : I18N.fr[k];
+  return typeof v === "function" ? v(...args) : v;
+}
+function ptitle(p) { return (p.tt && p.tt[L()]) || p.title; }
+
 /* QCM « sortie du programme » : texts = [choix A, choix B, choix C], key = bonne lettre */
 function mk(id, key, code, texts) {
   return {
@@ -213,7 +475,7 @@ function mkErr(id, key, code, texts) {
 }
 
 const PARTS = [
-  { id: "A", title: "Lecture et prévision (QCM)", questions: [
+  { id: "A", title: "Lecture et prévision (QCM)", tt: { fr: "Lecture et prévision (QCM)", ar: "القراءة والتوقّع (أسئلة متعددة الاختيارات)", en: "Reading and prediction (MCQ)" }, questions: [
     { id: "A1", points: QP, key: null,
       fr: "Quelle est la sortie exacte du programme suivant ? " + QCM_ASK.fr,
       ar: "ما المخرجات الدقيقة للبرنامج التالي؟ " + QCM_ASK.ar,
@@ -310,7 +572,7 @@ const PARTS = [
     mk("A69", null, "p = 1250\nq = 3\nt = p * q\nprint(t // 1000, t % 1000)", ["3.75 750", "3 750", "3 750.0"]),
     mk("A70", null, "print(7 // 2 * 2)", ["6", "7", "3.5"])
   ]},
-  { id: "B", title: "Algorithme et organigramme", questions: [
+  { id: "B", title: "Algorithme et organigramme", tt: { fr: "Algorithme et organigramme", ar: "الخوارزمية والمخطّط الانسيابي", en: "Algorithm and flowchart" }, questions: [
     { id: "B1", points: BP, image: true,
       fr: "Écrivez l'algorithme puis dessinez son organigramme : saisir une note ; si la note est au moins 10, afficher « Admis », sinon afficher « Ajourné ».",
       ar: "اكتب الخوارزمية ثم ارسم مخطّطها الانسيابي: إدخال علامة؛ إذا كانت العلامة 10 على الأقل، عرض « Admis »، وإلا عرض « Ajourné ».",
@@ -322,7 +584,7 @@ const PARTS = [
       en: "Write the algorithm then draw its flowchart: enter the amount of a purchase; if the amount is at least 5 000 DA, delivery is free, otherwise it costs 300 DA; display the total amount to pay.",
       code: null }
   ]},
-  { id: "C", title: "Écriture de programmes", questions: [
+  { id: "C", title: "Écriture de programmes", tt: { fr: "Écriture de programmes", ar: "كتابة البرامج", en: "Writing programs" }, questions: [
     { id: "C1", points: BP, image: true,
       fr: "Écrivez un programme Python qui demande le montant d'une facture et le nombre de personnes, puis affiche la part de chacune avec deux chiffres après la virgule.",
       ar: "اكتب برنامج Python يطلب مبلغ فاتورة وعدد الأشخاص، ثم يعرض حصة كل واحد برقمين بعد الفاصلة.",
@@ -334,7 +596,7 @@ const PARTS = [
       en: "Write a Python program that asks for a turnover and displays the bonus: 10 % if the turnover is at least 100 000 DA, 5 % if it is at least 50 000 DA, 0 otherwise.",
       code: null }
   ]},
-  { id: "D", title: "Détection d'erreurs (QCM)", questions: [
+  { id: "D", title: "Détection d'erreurs (QCM)", tt: { fr: "Détection d'erreurs (QCM)", ar: "اكتشاف الأخطاء (أسئلة متعددة الاختيارات)", en: "Error detection (MCQ)" }, questions: [
     { id: "D1", points: QP, key: null,
       fr: "Ce programme ne s'exécute pas. Quel est le type de l'erreur ? " + QCM_ASK.fr,
       ar: "هذا البرنامج لا يعمل. ما نوع الخطأ؟ " + QCM_ASK.ar,
@@ -389,7 +651,7 @@ function el(tag, text, cls) {
   return e;
 }
 function dirOf(lang) { return lang === "ar" ? "rtl" : "ltr"; }
-function pts(n) { return fmt(n) + " pt" + (n > 1 ? "s" : ""); }
+function pts(n) { return t("pts", n); }
 function fmtTime(sec) {
   const m = String(Math.floor(sec / 60)).padStart(2, "0");
   const s = String(sec % 60).padStart(2, "0");
@@ -424,11 +686,11 @@ $("btn-id").onclick = () => {
   const prenom = $("f-prenom").value.trim();
   const groupe = $("f-groupe").value.trim();
   if (!nom || !prenom || !groupe) {
-    $("id-err").textContent = "Tous les champs sont obligatoires.";
+    $("id-err").textContent = t("err_fields");
     return;
   }
   if (!/^[0-9]$/.test(groupe)) {
-    $("id-err").textContent = "Le groupe doit être un seul chiffre (ex. 3).";
+    $("id-err").textContent = t("err_groupe");
     return;
   }
   S.student = { nom, prenom, groupe };
@@ -440,8 +702,8 @@ $("btn-back").onclick = openFiche;
 $("btn-fiche").onclick = openFiche;
 
 function goCons() {
-  $("dur").textContent = EXAM_MINUTES + " minutes";
-  $("parts").textContent = PARTS.map(p => p.id + " " + p.title + " (" + pts(p.questions.reduce((a, q) => a + q.points, 0)) + ")").join(" · ") + " · Total : " + fmt(totalPoints()) + " pts · " + QUESTIONS.length + " questions";
+  $("dur").textContent = t("minutes", EXAM_MINUTES);
+  $("parts").textContent = PARTS.map(p => p.id + " " + ptitle(p) + " (" + pts(p.questions.reduce((a, q) => a + q.points, 0)) + ")").join(" · ") + " · " + t("total") + " : " + pts(totalPoints()) + " · " + QUESTIONS.length + " " + t("questions_word");
   show("s-cons");
 }
 
@@ -458,7 +720,6 @@ function elapsedSec() {
 }
 
 function startExam() {
-  $("qlang").value = S.qlang || "fr";
   if (restricted() && isAnswered(QUESTIONS[cur])) cur = pendingIdx()[0];
   $("timer").classList.remove("hidden");
   show("s-exam");
@@ -471,7 +732,7 @@ function startExam() {
 function tick() {
   if (!S.startedAt || S.submitted) return;
   const e = elapsedSec();
-  $("timer").textContent = "Temps écoulé : " + fmtTime(e) + " / " + fmtTime(EXAM_MINUTES * 60);
+  $("timer").textContent = t("timer", fmtTime(e), fmtTime(EXAM_MINUTES * 60));
   if (e >= EXAM_MINUTES * 60) submit(true);
 }
 
@@ -492,7 +753,7 @@ function refreshNav() {
   if (S.complete && pendingIdx().length === 0) {
     S.complete = false;
     save();
-    showNotice("Toutes les questions sont traitées. Vérifiez puis remettez l'épreuve.");
+    showNotice(t("notice_all_done"));
     openSubmitModal();
   }
   const lock = restricted();
@@ -514,10 +775,10 @@ function navTo(i) {
   const from = cur;
   if (i !== from && Math.abs(i - from) > 1) {
     const f = QUESTIONS[from].id;
-    const t = QUESTIONS[i].id;
-    S.jumps.push({ from: f, to: t, at: new Date().toISOString() });
+    const tt = QUESTIONS[i].id;
+    S.jumps.push({ from: f, to: tt, at: new Date().toISOString() });
     save();
-    showNotice("Vous êtes passé de " + f + " à " + t + " : c'est un saut de question. Les questions non traitées seront signalées à la remise.");
+    showNotice(t("notice_jump", f, tt));
   }
   goTo(i);
 }
@@ -542,6 +803,8 @@ function renderChoices(q, chosen) {
       save();
       refreshNav();
     };
+    lab.dir = "ltr";
+    lab.style.textAlign = "left";
     lab.appendChild(inp);
     lab.appendChild(document.createTextNode(c.k + ") " + c.t));
     box.appendChild(lab);
@@ -554,7 +817,7 @@ function goTo(i) {
   const a = S.answers[q.id] || { choice: null, img: null };
 
   $("q-title").textContent = q.part.id + " · " + q.id;
-  $("q-meta").textContent = q.part.title + " · " + pts(q.points);
+  $("q-meta").textContent = ptitle(q.part) + " · " + pts(q.points);
 
   const text = $("q-text");
   text.textContent = q[S.qlang] || q.fr;
@@ -593,7 +856,7 @@ function showFile(a) {
     return;
   }
   if (a.imgType === "application/pdf") {
-    note.textContent = "Fichier PDF joint : " + a.imgName;
+    note.textContent = t("pdf_joint", a.imgName);
     note.classList.remove("hidden");
   } else {
     img.src = a.img;
@@ -608,11 +871,29 @@ function currentAnswer() {
   return S.answers[q.id];
 }
 
-$("qlang").onchange = () => {
-  S.qlang = $("qlang").value;
+/* Changement de langue : interface, énoncés, messages et résultats */
+function setLang(lang) {
+  S.qlang = I18N[lang] ? lang : "fr";
   save();
-  goTo(cur);
-};
+  applyLang();
+}
+$("qlang").onchange = () => setLang($("qlang").value);
+$("flang").onchange = () => setLang($("flang").value);
+let lastStatus = null;
+function applyLang() {
+  const l = L();
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  $("qlang").value = l;
+  $("flang").value = l;
+  document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t(e.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(e => { e.innerHTML = t(e.getAttribute("data-i18n-html")); });
+  if (!S.submitted) document.title = t("exam_title");
+  if (!$("s-cons").classList.contains("hidden")) goCons();
+  if (!$("s-exam").classList.contains("hidden")) { $("notice").classList.add("hidden"); goTo(cur); tick(); }
+  if (!$("s-done").classList.contains("hidden")) { buildPrint(); renderScore(); if (lastStatus) $("send-status").textContent = t(lastStatus); }
+  if (!$("modal").classList.contains("hidden")) openSubmitModal();
+}
 
 /* Deux possibilités : appareil photo (#cam) ou fichier existant (#img : capture d'écran, galerie, PDF) */
 $("btn-cam").onclick = () => { $("cam").value = ""; $("cam").click(); };
@@ -650,11 +931,11 @@ function attachFile(f, fromCamera) {
     const okExt = ALLOWED_EXT.some(x => name.endsWith(x));
     const okType = f.type === "" || ALLOWED_TYPES.includes(f.type);
     if (!okExt || !okType) {
-      window.alert("Format refusé. Formats acceptés : JPG, JPEG, PNG ou PDF uniquement.");
+      window.alert(t("alert_format"));
       return;
     }
   } else if (!isImg) {
-    window.alert("La photo n'a pas pu être lue. Réessayez, ou utilisez « Choisir un fichier ».");
+    window.alert(t("alert_photo"));
     return;
   }
   const base = baseName() + "_" + QUESTIONS[cur].id;
@@ -667,19 +948,19 @@ function attachFile(f, fromCamera) {
     refreshNav();
   };
   if (isPdf) {
-    if (f.size > MAX_IMG_BYTES) { window.alert("Fichier PDF trop volumineux : 5 Mo maximum."); return; }
+    if (f.size > MAX_IMG_BYTES) { window.alert(t("alert_pdf_big")); return; }
     const reader = new FileReader();
     reader.onload = () => store(reader.result, "application/pdf", f.name);
     reader.readAsDataURL(f);
     return;
   }
-  if (f.size > MAX_RAW_IMG) { window.alert("Image trop volumineuse."); return; }
+  if (f.size > MAX_RAW_IMG) { window.alert(t("alert_img_big")); return; }
   $("img-busy").classList.remove("hidden");
   shrinkImage(f,
     data => store(data, "image/jpeg", base + (fromCamera ? "_photo" : "") + ".jpg"),
     () => {
       $("img-busy").classList.add("hidden");
-      window.alert("Image illisible. Formats acceptés : JPG, JPEG, PNG ou PDF.");
+      window.alert(t("alert_img_bad"));
     });
 }
 $("cam").onchange = () => { attachFile($("cam").files[0], true); $("cam").value = ""; };
@@ -715,13 +996,13 @@ function openSubmitModal() {
   const body = $("modal-body");
   body.textContent = "";
   if (vide.length) {
-    body.appendChild(el("p", "Information : vous n'avez pas répondu aux questions suivantes : " + vide.join(", ") + ". Si vous confirmez maintenant, ces questions seront remises sans réponse.", "err"));
+    body.appendChild(el("p", t("modal_unanswered", vide.join(", ")), "err"));
   } else {
-    body.appendChild(el("p", "Toutes les questions ont une réponse."));
+    body.appendChild(el("p", t("all_answered")));
   }
   const jumps = S.jumps.map(j => j.from + " → " + j.to).join(", ");
-  body.appendChild(el("p", "Sauts de question effectués : " + S.jumps.length + (jumps ? " (" + jumps + ")" : "") + "."));
-  body.appendChild(el("p", "Question de validation : confirmez-vous l'envoi de vos réponses dans l'état actuel ? Après l'envoi, vous ne pourrez plus les modifier."));
+  body.appendChild(el("p", t("modal_jumps", S.jumps.length, jumps)));
+  body.appendChild(el("p", t("modal_confirm")));
   $("modal").classList.remove("hidden");
 }
 $("btn-submit").onclick = openSubmitModal;
@@ -731,7 +1012,7 @@ $("m-no").onclick = () => {
   if (p.length) {
     S.complete = true;
     save();
-    showNotice("Complétez les questions non traitées : " + p.map(i => QUESTIONS[i].id).join(", ") + ". Vous ne pouvez aller qu'à ces questions jusqu'à ce qu'elles soient toutes traitées.");
+    showNotice(t("notice_complete", p.map(i => QUESTIONS[i].id).join(", ")));
     goTo(p[0]);
   }
 };
@@ -773,35 +1054,35 @@ function gradeSummary() {
 function unansweredText() {
   const p = pendingIdx();
   return p.length
-    ? "Questions non traitées : " + p.map(i => QUESTIONS[i].id).join(", ") + "."
-    : "Toutes les questions ont une réponse.";
+    ? t("unanswered", p.map(i => QUESTIONS[i].id).join(", "))
+    : t("all_answered");
 }
 
 function studentLines() {
   const g = gradeSummary();
   return [
-    "Enseignant : Pr HAMIDOUCHE M'hamed.",
-    "Étudiant : " + S.student.nom + " " + S.student.prenom + ", groupe " + S.student.groupe + ".",
-    "Note QCM : " + noteText() + " / " + fmt(g.qcmTotal) + " points (" + g.autoCount + " questions corrigées automatiquement).",
-    "Questions B et C : " + g.manualIds.length + " questions, " + fmt(g.manualPts) + " points, notées par le professeur.",
-    "Fichiers joints : " + g.files + " sur " + g.manualIds.length + ".",
+    t("cons_teacher"),
+    t("s_student", S.student.nom, S.student.prenom, S.student.groupe),
+    t("s_note", noteText(), fmt(g.qcmTotal), g.autoCount),
+    t("s_manual", g.manualIds.length, fmt(g.manualPts)),
+    t("s_files", g.files, g.manualIds.length),
     unansweredText(),
-    "Temps écoulé : " + fmtTime(S.elapsedSec) + " sur " + fmtTime(EXAM_MINUTES * 60) + "."
+    t("s_time", fmtTime(S.elapsedSec), fmtTime(EXAM_MINUTES * 60))
   ];
 }
 
 function scoreLines() {
   const g = gradeSummary();
   return [
-    "Enseignant : Pr HAMIDOUCHE M'hamed.",
-    "Note obtenue : " + noteText() + " / " + fmt(g.qcmTotal) + " points (questions QCM corrigées automatiquement).",
-    "Questions notées automatiquement : " + g.autoCount + " (" + g.qcmTotal + " pts).",
-    "Questions à noter par le professeur : " + g.manualIds.length + " (" + g.manualIds.join(", ") + ").",
-    "Note restante à attribuer par le professeur : " + fmt(g.manualPts) + " pts.",
-    "Fichiers joints : " + g.files + " sur " + g.manualIds.length + " questions B et C.",
-    "Note totale possible : " + fmt(g.possible) + " points sur 20.",
+    t("cons_teacher"),
+    t("p_note", noteText(), fmt(g.qcmTotal)),
+    t("p_auto", g.autoCount, fmt(g.qcmTotal)),
+    t("p_manual", g.manualIds.length, g.manualIds.join(", ")),
+    t("p_rest", fmt(g.manualPts)),
+    t("p_files", g.files, g.manualIds.length),
+    t("p_total", fmt(g.possible)),
     unansweredText(),
-    "Temps écoulé : " + fmtTime(S.elapsedSec) + " sur " + fmtTime(EXAM_MINUTES * 60) + "."
+    t("s_time", fmtTime(S.elapsedSec), fmtTime(EXAM_MINUTES * 60))
   ];
 }
 
@@ -824,7 +1105,7 @@ function submit(auto) {
   if (timerId) { clearInterval(timerId); timerId = null; }
   finishScreen();
   sendAnswers();
-  if (auto) window.alert("Le temps est écoulé. Votre épreuve a été remise automatiquement.");
+  if (auto) window.alert(t("alert_timeup"));
 }
 
 function finishScreen() {
@@ -837,7 +1118,7 @@ function renderScore() {
   const box = $("score");
   box.textContent = "";
   studentLines().forEach(line => {
-    const txt = S.noteQcm == null ? line.replace(NOTE_TOKEN, "en cours de calcul") : line;
+    const txt = S.noteQcm == null ? line.replace(NOTE_TOKEN, t("computing")) : line;
     box.appendChild(el("p", txt));
   });
 }
@@ -863,10 +1144,10 @@ function buildRow() {
 
 /* Copie complète de l'épreuve (HTML autonome), convertie en PDF par le serveur */
 function buildCopyHtml() {
-  return "<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>" + baseName() + "</title>" +
+  return "<!DOCTYPE html><html lang=\"" + L() + "\" dir=\"" + (L() === "ar" ? "rtl" : "ltr") + "\"><head><meta charset=\"utf-8\"><title>" + baseName() + "</title>" +
     "<style>body{font-family:Arial,sans-serif;color:#000;font-size:11pt}" +
     "h1{font-size:18pt;margin:0 0 6pt}h2{font-size:14pt;margin:14pt 0 4pt}h3{font-size:12pt;margin:10pt 0 2pt}" +
-    ".opt{margin:2pt 0 2pt 12pt}pre{border:1px solid #000;white-space:pre;padding:4pt;font-family:monospace}</style>" +
+    ".opt{margin:2pt 12pt;direction:ltr;text-align:left}pre{border:1px solid #000;white-space:pre;padding:4pt;font-family:monospace;direction:ltr;text-align:left}</style>" +
     "</head><body>" + $("print").innerHTML + "</body></html>";
 }
 function buildFiles() {
@@ -882,11 +1163,13 @@ function sendAnswers() {
   $("btn-resend").classList.add("hidden");
   status.className = "err";
   if (!SCRIPT_URL.startsWith("https://")) {
-    status.textContent = "Serveur de remise non configuré : prévenez le surveillant. Votre copie reste enregistrée sur cet appareil.";
+    lastStatus = "st_noserver";
+    status.textContent = t(lastStatus);
     $("btn-resend").classList.remove("hidden");
     return;
   }
-  status.textContent = "Envoi des réponses et des fichiers en cours…";
+  lastStatus = "st_sending";
+  status.textContent = t(lastStatus);
   const answers = {};
   QUESTIONS.forEach(q => {
     if (q.choices) answers[q.id] = (S.answers[q.id] && S.answers[q.id].choice) || "";
@@ -913,11 +1196,13 @@ function sendAnswers() {
     save();
     renderScore();
     status.className = "";
-    status.textContent = "Réponses et fichiers envoyés au professeur.";
+    lastStatus = "st_sent";
+    status.textContent = t(lastStatus);
   }).catch(() => {
     S.sent = false;
     save();
-    status.textContent = "Envoi impossible : vérifiez la connexion internet, puis cliquez sur « Renvoyer mes réponses ».";
+    lastStatus = "st_fail";
+    status.textContent = t(lastStatus);
     $("btn-resend").classList.remove("hidden");
   });
 }
@@ -926,24 +1211,25 @@ $("btn-resend").onclick = sendAnswers;
 function buildPrint() {
   const box = $("print");
   box.textContent = "";
-  box.appendChild(el("h1", EXAM_TITLE));
-  box.appendChild(el("p", "Nom : " + S.student.nom + "    Prénom : " + S.student.prenom + "    Groupe : " + S.student.groupe));
+  box.dir = L() === "ar" ? "rtl" : "ltr";
+  box.appendChild(el("h1", t("exam_title")));
+  box.appendChild(el("p", t("pr_ident", S.student.nom, S.student.prenom, S.student.groupe)));
   scoreLines().forEach(line => box.appendChild(el("p", line)));
   PARTS.forEach(p => {
-    box.appendChild(el("h2", p.id + " · " + p.title));
+    box.appendChild(el("h2", p.id + " · " + ptitle(p)));
     p.questions.forEach(q => {
       const a = S.answers[q.id] || {};
       box.appendChild(el("h3", q.id + " (" + pts(q.points) + ")"));
-      box.appendChild(el("p", q.fr));
+      box.appendChild(el("p", q[L()] || q.fr));
       if (q.code) box.appendChild(el("pre", q.code));
       if (q.choices) {
         q.choices.forEach(c => {
           const mark = a.choice === c.k ? "[x] " : "[ ] ";
           box.appendChild(el("p", mark + c.k + ") " + c.t, "opt"));
         });
-        if (!a.choice) box.appendChild(el("p", "(aucune réponse cochée)", "opt"));
+        if (!a.choice) box.appendChild(el("p", t("pr_nochoice"), "opt"));
       } else {
-        box.appendChild(el("p", a.img ? "Fichier joint : " + a.imgName + " (envoyé au professeur)" : "(aucun fichier joint)", "opt"));
+        box.appendChild(el("p", a.img ? t("pr_file", a.imgName) : t("pr_nofile"), "opt"));
       }
     });
   });
@@ -960,6 +1246,7 @@ window.addEventListener("beforeunload", e => {
 });
 
 (function init() {
+  applyLang();
   if (S.submitted) {
     finishScreen();
     if (!S.sent) sendAnswers();
