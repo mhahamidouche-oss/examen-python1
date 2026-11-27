@@ -631,6 +631,16 @@ const LAST = QUESTIONS.length - 1;
 const KEY = "exam_state_v11";
 let S = load() || { student: {}, startedAt: null, answers: {}, submitted: false, sent: false, jumps: [], elapsedSec: 0, qlang: "fr" };
 if (!S.jumps) S.jumps = [];
+if (!S.qopen) S.qopen = {};   /* première ouverture de chaque question (horodatage) */
+if (!S.tans) S.tans = {};     /* secondes entre la première ouverture et la première réponse */
+function markOpen(qid) {
+  if (!S.qopen[qid]) { S.qopen[qid] = Date.now(); save(); }
+}
+function markAnswer(qid) {
+  if (S.tans[qid] == null && S.qopen[qid]) {
+    S.tans[qid] = Math.max(0, Math.round((Date.now() - S.qopen[qid]) / 1000));
+  }
+}
 let cur = 0;
 let timerId = null;
 
@@ -800,6 +810,7 @@ function renderChoices(q, chosen) {
     inp.checked = chosen === c.k;
     inp.onchange = () => {
       currentAnswer().choice = c.k;
+      markAnswer(q.id);
       save();
       refreshNav();
     };
@@ -814,6 +825,7 @@ function renderChoices(q, chosen) {
 function goTo(i) {
   cur = Math.max(0, Math.min(LAST, i));
   const q = QUESTIONS[cur];
+  if (S.startedAt && !S.submitted) markOpen(q.id);
   const a = S.answers[q.id] || { choice: null, img: null };
 
   $("q-title").textContent = q.part.id + " · " + q.id;
@@ -942,6 +954,7 @@ function attachFile(f, fromCamera) {
   const store = (data, type, fname) => {
     const a = currentAnswer();
     a.img = data; a.imgName = fname; a.imgType = type;
+    markAnswer(QUESTIONS[cur].id);
     save();
     $("img-busy").classList.add("hidden");
     showFile(a);
@@ -1127,7 +1140,8 @@ function buildHeaders() {
   return ["Horodatage", "Nom", "Prénom", "Groupe", "Note QCM", "Total QCM", "Sauts", "Sans réponse", "Temps écoulé"]
     .concat(QUESTIONS.map(q => q.id))
     .concat(["Copie PDF"])
-    .concat(manualIds().map(id => "Fichier " + id));
+    .concat(manualIds().map(id => "Fichier " + id))
+    .concat(["Temps moyen (s)", "Temps médian (s)", "Réponses < 15 s"]);
 }
 function buildRow() {
   const s = qcmTotals();
@@ -1139,7 +1153,7 @@ function buildRow() {
   ].concat(QUESTIONS.map(q => {
     const a = S.answers[q.id];
     return q.choices && a && a.choice ? a.choice : "";
-  })).concat([""]).concat(manualIds().map(() => ""));
+  })).concat([""]).concat(manualIds().map(() => "")).concat(["", "", ""]);
 }
 
 /* Copie complète de l'épreuve (HTML autonome), convertie en PDF par le serveur */
@@ -1181,6 +1195,7 @@ function sendAnswers() {
     prenom: S.student.prenom,
     groupe: S.student.groupe,
     answers: answers,
+    times: S.tans,
     files: buildFiles(),
     pdfName: baseName() + "_copie.pdf",
     html: buildCopyHtml()
